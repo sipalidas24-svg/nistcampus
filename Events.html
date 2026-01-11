@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events & Clubs - NIST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0c4a6e;
+            --secondary-blue: #0284c7;
+            --accent-orange: #ea580c;
+            --accent-gold: #f59e0b;
+            --dark-bg: #1e293b;
+            --light-bg: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            min-height: 100vh;
+        }
+
+        /* Video Background */
+        .video-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            overflow: hidden;
+        }
+
+        .video-background::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(12, 74, 110, 0.85), rgba(2, 132, 199, 0.75));
+            z-index: 1;
+        }
+
+        .video-background video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Animated particles background (fallback) */
+        .particles-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 50%, #0369a1 100%);
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 15s infinite ease-in-out;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translateY(-100px) translateX(50px) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, rgba(12, 74, 110, 0.95), rgba(2, 132, 199, 0.95));
+            backdrop-filter: blur(10px);
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 4.5rem;
+            margin-bottom: 15px;
+            background: linear-gradient(45deg, #ffffff, #fbbf24, #f59e0b, #ea580c, #ffffff);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite, textFloat 3s ease-in-out infinite;
+            letter-spacing: 5px;
+            font-weight: 900;
+            text-transform: uppercase;
+            filter: drop-shadow(0 0 20px rgba(245, 158, 11, 0.8)) drop-shadow(0 0 40px rgba(234, 88, 12, 0.6));
+            position: relative;
+        }
+
+        .header h1::before {
+            content: '✨';
+            position: absolute;
+            left: -60px;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+
+        .header h1::after {
+            content: '✨';
+            position: absolute;
+            right: -60px;
+            animation: sparkle 2s ease-in-out infinite 1s;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes textFloat {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes sparkle {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                opacity: 0.5;
+                transform: scale(1.3) rotate(180deg);
+            }
+        }
+
+        .header p {
+            font-size: 1.5rem;
+            font-weight: 600;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            animation: fadeInOut 3s ease-in-out infinite;
+            letter-spacing: 2px;
+        }
+
+        @keyframes fadeInOut {
+            0%, 100% {
+                opacity: 0.9;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* Back Button */
+        .back-link {
+            display: inline-block;
+            margin: 20px 0 20px 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(234, 88, 12, 0.4);
+            position: relative;
+            z-index: 10;
+        }
+
+        .back-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.6);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* Event Section */
+        .event-section {
+            margin-bottom: 80px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .event-header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .event-title {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            padding: 20px 50px;
+            border-radius: 50px;
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: titlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes titlePulse {
+            0%, 100% {
+                transform: scale(1);
+                box-shadow: 0 8px 25px rgba(234, 88, 12, 0.4);
+            }
+            50% {
+                transform: scale(1.05);
+                box-shadow: 0 12px 35px rgba(234, 88, 12, 0.6);
+            }
+        }
+
+        .event-title::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.3), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% {
+                left: -50%;
+            }
+            100% {
+                left: 150%;
+            }
+        }
+
+        /* Image Grid */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .event-image-container {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+            transition: all 0.5s ease;
+            animation: fadeInScale 0.8s ease-out;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .event-image-container:hover {
+            transform: translateY(-15px) scale(1.03);
+            box-shadow: 0 20px 60px rgba(234, 88, 12, 0.6);
+        }
+
+        .event-image {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: all 0.5s ease;
+            display: block;
+        }
+
+        .event-image-container:hover .event-image {
+            transform: scale(1.1);
+            filter: brightness(1.1);
+        }
+
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px;
+            transform: translateY(100%);
+            transition: all 0.4s ease;
+        }
+
+        .event-image-container:hover .image-overlay {
+            transform: translateY(0);
+        }
+
+        .overlay-text {
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Single Image Layout for some events */
+        .single-image {
+            grid-column: 1 / -1;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Decorative elements */
+        .decorative-line {
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-orange), var(--accent-gold), transparent);
+            margin: 60px auto;
+            max-width: 600px;
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(234, 88, 12, 0.5);
+        }
+
+        /* Scroll Animation */
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease-out;
+        }
+
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .event-title {
+                font-size: 1.8rem;
+                padding: 15px 30px;
+            }
+
+            .image-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .event-image {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="video-background">
+        <video autoplay muted loop playsinline>
+            <source src="https://cdn.pixabay.com/vimeo/458676885/abstract-44947.mp4?width=1280&hash=f3e8c9f5c3e8b8f5c3e8b8f5c3e8b8f5c3e8b8f5" type="video/mp4">
+        </video>
+    </div>
+
+    <!-- Fallback Particles Background -->
+    <div class="particles-bg">
+        <div class="particle" style="width: 80px; height: 80px; left: 10%; top: 20%; animation-delay: 0s;"></div>
+        <div class="particle" style="width: 60px; height: 60px; left: 80%; top: 30%; animation-delay: 2s;"></div>
+        <div class="particle" style="width: 100px; height: 100px; left: 50%; top: 60%; animation-delay: 4s;"></div>
+        <div class="particle" style="width: 70px; height: 70px; left: 20%; top: 70%; animation-delay: 1s;"></div>
+        <div class="particle" style="width: 90px; height: 90px; left: 70%; top: 80%; animation-delay: 3s;"></div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>🎉 EVENTS & CLUBS 🎊</h1>
+        <p>✨ Experience the Vibrant Campus Life at NIST ✨</p>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Sankalp Event -->
+        <div class="event-section scroll-reveal">
+            <div class="event-header">
+                <h1 class="event-title">SANKALP</h1>
+            </div>
+            <div class="image-grid">
+                <div class="event-image-container">
+                    <img src="sankalp pic.jpg" alt="Sankalp Event" class="event-image">
+                    <div class="image-overlay">
+                        <p class="overlay-text">Annual Cultural Fest - Celebrating Talent & Creativity</p>
+                    </div>
+                </div>
+                <div class="event-image-container">
+                    <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800&h=500&fit=crop" alt="Sankalp Event" class="event-image">
+                    <div class="image-overlay">
+                        <p class="overlay-text">Student Performances & Competitions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <!-- Dance Club -->
+        <div class="event-section scroll-reveal">
+            <div class="event-header">
+                <h1 class="event-title">DANCE CLUB</h1>
+            </div>
+            <div class="image-grid">
+                <div class="event-image-container single-image">
+                    <img src="danceclubpic1.jpg" alt="Dance Club" class="event-image">
+                    <div class="image-overlay">
+                        <p class="overlay-text">Express Yourself Through Dance - All Styles Welcome</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <!-- Music Club -->
+        <div class="event-section scroll-reveal">
+            <div class="event-header">
+                <h1 class="event-title">MUSIC CLUB</h1>
+            </div>
+            <div class="image-grid">
+                <div class="event-image-container single-image">
+                    <img src="songclub.jpg" alt="Music Club" class="event-image">
+                    <div class="image-overlay">
+                        <p class="overlay-text">Create Melodies, Find Your Rhythm</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <!-- Cloud Computing Club -->
+        <div class="event-section scroll-reveal">
+            <div class="event-header">
+                <h1 class="event-title">CLOUD COMPUTING CLUB</h1>
+            </div>
+            <div class="image-grid">
+                <div class="event-image-container single-image">
+                    <img src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=800&h=500&fit=crop" alt="Cloud Computing Club" class="event-image">
+                    <div class="image-overlay">
+                        <p class="overlay-text">Explore Cloud Technologies & Innovation</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="decorative-line"></div>
+
+        <!-- Astronomy Club -->
+        <div class="event-section scroll-reveal">
+            <div class="event-header">
+                <h1 class="event-title">ASTRONOMY CLUB</h1>
+            </div>
+            <div class="image-grid">
+                <div class="event-image-container single-image">
+                    <img src="astronomy.jpg" alt="Astronomy Club" class="event-image">
+                    <div class="image-overlay">
+                        <p class="overlay-text">Discover the Wonders of the Universe</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // Scroll reveal animation
+        const scrollRevealElements = document.querySelectorAll('.scroll-reveal');
+        
+        const elementInView = (el, offset = 100) => {
+            const elementTop = el.getBoundingClientRect().top;
+            return elementTop <= (window.innerHeight || document.documentElement.clientHeight) - offset;
+        };
+
+        const displayScrollElement = (element) => {
+            element.classList.add('active');
+        };
+
+        const handleScrollAnimation = () => {
+            scrollRevealElements.forEach((el) => {
+                if (elementInView(el, 100)) {
+                    displayScrollElement(el);
+                }
+            });
+        };
+
+        window.addEventListener('scroll', handleScrollAnimation);
+        
+        // Initial check on page load
+        handleScrollAnimation();
+
+        // Add stagger animation delay
+        scrollRevealElements.forEach((el, index) => {
+            el.style.transitionDelay = `${index * 0.2}s`;
+        });
+    </script>
+
+</body>
+</html>

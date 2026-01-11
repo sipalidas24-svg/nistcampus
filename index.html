@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NIST - National Institute of Science and Technology</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary-blue: #0c4a6e;
+      --secondary-blue: #0284c7;
+      --accent-orange: #ea580c;
+      --accent-gold: #f59e0b;
+      --dark-bg: #1e293b;
+      --light-bg: #f1f5f9;
+      --text-dark: #0f172a;
+      --text-light: #475569;
+      --gradient-start: #0c4a6e;
+      --gradient-end: #0284c7;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* Header & Navigation */
+    .top-bar {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      color: white;
+      padding: 20px 0;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .header-content {
+      text-align: center;
+    }
+
+    .header-content h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      animation: fadeInDown 0.8s ease-out;
+    }
+
+    .header-content p {
+      font-size: 0.95rem;
+      opacity: 0.95;
+      animation: fadeInUp 0.8s ease-out;
+    }
+
+    nav {
+      background: white;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 15px 20px;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      padding: 0;
+    }
+
+    nav ul li {
+      margin: 0;
+    }
+
+    nav ul li a {
+      display: inline-block;
+      padding: 12px 28px;
+      color: white;
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      border-radius: 25px;
+      box-shadow: 0 4px 10px rgba(12, 74, 110, 0.25);
+    }
+
+    nav ul li a:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(234, 88, 12, 0.4);
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+    }
+
+    nav ul li a:active {
+      transform: translateY(0);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      height: 550px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      //background: linear-gradient(135deg, rgba(121, 187, 224, 0.85), rgba(199, 202, 204, 0.75));
+    }
+
+    .hero-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 1;
+    }
+
+    .hero-content {
+      text-align: center;
+      color: rgb(41, 80, 133);
+      padding: 0 20px;
+      animation: fadeInUp 1s ease-out;
+      z-index: 1;
+      background: rgba(255, 253, 253, 0.3);
+      padding: 50px 60px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+    }
+
+    .hero-content h2 {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      text-shadow: 3px 3px 8px rgba(0,0,0,0.5);
+      font-weight: 800;
+    }
+
+    .hero-content p {
+      font-size: 1.4rem;
+      max-width: 800px;
+      margin: 0 auto;
+      line-height: 1.8;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+    }
+
+    /* About Section */
+    .about {
+      padding: 80px 20px;
+      background: white;
+    }
+
+    .about-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .about h2 {
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 30px;
+      position: relative;
+      display: inline-block;
+    }
+
+    .about h2::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(90deg, var(--accent-orange), var(--accent-gold));
+      border-radius: 2px;
+    }
+
+    .about p {
+      font-size: 1.1rem;
+      line-height: 1.9;
+      color: var(--text-light);
+      text-align: justify;
+      margin-top: 30px;
+    }
+
+    /* Quick Links Section */
+    .quick-links {
+      padding: 80px 20px;
+      background: var(--light-bg);
+    }
+
+    .quick-links h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      color: var(--primary-blue);
+      margin-bottom: 50px;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 40px 30px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+      border-color: var(--secondary-blue);
+    }
+
+    .card-icon {
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+      color: var(--secondary-blue);
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      color: var(--text-dark);
+      margin-bottom: 15px;
+    }
+
+    .card p {
+      color: var(--text-light);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+      color: white;
+      text-decoration: none;
+      border-radius: 25px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+    }
+
+    .card-link:hover {
+      background: linear-gradient(135deg, var(--gradient-start), var(--gradient-end));
+      transform: scale(1.05);
+      box-shadow: 0 6px 15px rgba(12, 74, 110, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--dark-bg);
+      color: white;
+      padding: 50px 20px 30px;
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 40px;
+    }
+
+    .footer-section h3 {
+      margin-bottom: 20px;
+      color: var(--accent-orange);
+      font-size: 1.3rem;
+    }
+
+    .footer-section p, .footer-section a {
+      color: #cbd5e1;
+      text-decoration: none;
+      line-height: 1.8;
+      display: block;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent-orange);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid #334155;
+      color: #94a3b8;
+    }
+
+    .location-map {
+      width: 100%;
+      height: 200px;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .header-content h1 {
+        font-size: 1.8rem;
+      }
+
+      .header-content p {
+        font-size: 0.85rem;
+      }
+
+      nav ul {
+        flex-direction: row;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      nav ul li a {
+        padding: 10px 20px;
+        font-size: 0.85rem;
+      }
+
+      .hero {
+        height: 350px;
+      }
+
+      .hero-content h2 {
+        font-size: 2rem;
+      }
+
+      .hero-content p {
+        font-size: 1rem;
+      }
+
+      .about, .quick-links {
+        padding: 50px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="top-bar">
+    <div class="container">
+      <div class="header-content">
+        <h1>NIST Campus InfoPoint</h1>
+        <p>Institute Park, Pallur Hills, Golanthara, National Institute Of Science and Technology (NIST), Brahmapur, Odisha 761008</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-container">
+      <ul>
+        <li><a href="course.html">Courses</a></li>
+        <li><a href="Admission.html">Admission</a></li>
+        <li><a href="Events.html">Events</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="facuility.html">Faculty</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <img src="Rectangle 1.jpg" alt="NIST Campus" class="hero-image">
+    <div class="hero-content">
+      <h2>Welcome to NIST</h2>
+      <p>Empowering Innovation, Inspiring Excellence Since 1996</p>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="about">
+    <div class="about-content">
+      <h2>About NIST</h2>
+      <p><strong>NIST (National Institute of Science and Technology)</strong> in Berhampur, Odisha, was established in 1996 by the SM Charitable Educational Trust and is promoted by Dr. Sukant K. Mohapatra and Ms. Sanjeeta Mohapatra, who are NRI founders. It holds the distinction of being the first NRI educational venture and the first private engineering college in the state. NIST aims to be a center for academic excellence and research, offering B.Tech, M.Tech and MCA courses and known for its focus on analytical rigor, problem-solving, and industry engagement, along with a growing emphasis on entrepreneurship and research.</p>
+    </div>
+  </section>
+
+  <!-- Quick Links Section -->
+  <section class="quick-links" id="courses">
+    <div class="container">
+      <h2>Explore NIST</h2>
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">📚</div>
+          <h3>Courses</h3>
+          <p>Explore our comprehensive MCA program with cutting-edge curriculum in Data Structures, AI, Python, and more.</p>
+          <a href="course.html" class="card-link">View Courses</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎓</div>
+          <h3>Admission</h3>
+          <p>Join NIST through OJEE or NISTEE. Learn about eligibility, documents, and fee structure.</p>
+          <a href="Admission.html" class="card-link">Learn More</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🎭</div>
+          <h3>Events & Clubs</h3>
+          <p>Experience vibrant campus life through Sankalp, Dance Club, Music Club, and technical clubs.</p>
+          <a href="Events.html" class="card-link">Explore Events</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">🏛️</div>
+          <h3>Campus Gallery</h3>
+          <p>Tour our world-class facilities including TIFAC, Indoor Stadium, Octagon, and modern classrooms.</p>
+          <a href="gallery.html" class="card-link">View Gallery</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">👨‍🏫</div>
+          <h3>Faculty</h3>
+          <p>Meet our distinguished faculty members dedicated to academic excellence and student success.</p>
+          <a href="facuility.html" class="card-link">Meet Faculty</a>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">📍</div>
+          <h3>Location</h3>
+          <p>Visit our campus nestled in the scenic Pallur Hills of Berhampur, Odisha.</p>
+          <a href="https://maps.app.goo.gl/X2JgtkzeXPji8oD79" target="_blank" class="card-link">Get Directions</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h3>Contact Us</h3>
+        <p>📞 Phone: 8093116478</p>
+        <p>📧 Email: info@nist.edu</p>
+        <p>📍 Institute Park, Pallur Hills<br>Golanthara, Brahmapur<br>Odisha - 761008</p>
+      </div>
+
+      <div class="footer-section">
+        <h3>Quick Links</h3>
+        <a href="course.html">Courses</a>
+        <a href="Admission.html">Admissions</a>
+        <a href="Events.html">Events</a>
+        <a href="gallery.html">Gallery</a>
+        <a href="facuility.html">Faculty</a>
+      </div>
+
+      <div class="footer-section">
+        <h3>Location</h3>
+        <a href="https://maps.app.goo.gl/aXQZ6Lmq36yqaH84A" target="_blank">
+           <img 
+      src="loc2.jpg"
+      alt="NIST College Location Map"
+      style="width:100%; max-width:400px; border-radius:10px; margin-top:10px;"
+    />
+        </a>
+        <p style="margin-top: 15px; font-size: 0.9rem; color: #94a3b8;">Visit our beautiful campus in the heart of Odisha's educational hub.</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 National Institute of Science and Technology (NIST). All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>

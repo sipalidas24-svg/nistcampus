@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MCA Courses - NIST</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0c4a6e;
+            --secondary-blue: #0284c7;
+            --accent-orange: #ea580c;
+            --accent-gold: #f59e0b;
+            --dark-bg: #1e293b;
+            --light-bg: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+
+        /* Back Button */
+        .back-link {
+            display: inline-block;
+            margin: 20px 0 20px 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.5);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Semester Section */
+        .semester-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .semester-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .semester-header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .semester-header h2 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        .semester-icon {
+            font-size: 2rem;
+        }
+
+        /* Subject List */
+        .subject-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .subject-list li {
+            padding: 15px 20px;
+            margin: 10px 0;
+            background: var(--light-bg);
+            border-left: 4px solid var(--secondary-blue);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+
+        .subject-list li:hover {
+            background: #e0f2fe;
+            border-left-color: var(--accent-orange);
+            transform: translateX(10px);
+        }
+
+        /* Elective Section */
+        .elective-section {
+            margin-top: 15px;
+            padding: 15px;
+            background: #fff7ed;
+            border-radius: 8px;
+            border: 2px dashed var(--accent-gold);
+        }
+
+        .elective-section b {
+            color: var(--accent-orange);
+            font-size: 1.1rem;
+        }
+
+        .elective-list {
+            margin-top: 10px;
+            padding-left: 40px;
+        }
+
+        .elective-list li {
+            padding: 10px;
+            margin: 8px 0;
+            background: white;
+            border-left: 4px solid var(--accent-gold);
+        }
+
+        /* Lab Section */
+        .lab-section {
+            background: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 40px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        .lab-section h2 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lab-semester {
+            margin-bottom: 25px;
+        }
+
+        .lab-semester-title {
+            font-weight: 700;
+            color: var(--secondary-blue);
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .lab-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .lab-list li {
+            padding: 12px 20px;
+            margin: 8px 0;
+            background: white;
+            border-left: 4px solid var(--accent-orange);
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .lab-list li:hover {
+            background: #fef3c7;
+            transform: translateX(10px);
+        }
+
+        .lab-list li::before {
+            content: "🔬 ";
+            margin-right: 8px;
+        }
+
+        /* Note Box */
+        .note-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px solid var(--accent-orange);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.2);
+        }
+
+        .note-box p {
+            color: #92400e;
+            font-weight: 700;
+            font-size: 1.1rem;
+            text-align: center;
+            margin: 0;
+        }
+
+        .note-box::before {
+            content: "⚠️ ";
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .semester-header h2 {
+                font-size: 1.4rem;
+            }
+
+            .container {
+                padding: 20px 15px;
+            }
+
+            .semester-section {
+                padding: 20px;
+            }
+
+            .subject-list li:hover,
+            .lab-list li:hover {
+                transform: translateX(5px);
+            }
+        }
+
+        /* Empty State */
+        .empty-semester {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-light);
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>📚 MCA Course Structure</h1>
+        <p>Master of Computer Applications - NIST</p>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Semester 1 -->
+        <div class="semester-section">
+            <div class="semester-header">
+                <span class="semester-icon">📖</span>
+                <h2>SEMESTER 1</h2>
+            </div>
+            <ul class="subject-list">
+                <li>Data Structure Using C</li>
+                <li>Database Management System</li>
+                <li>Computer Organization Architecture</li>
+                <li>Mathematics I</li>
+                <li>Communication English</li>
+            </ul>
+        </div>
+
+        <!-- Semester 2 -->
+        <div class="semester-section">
+            <div class="semester-header">
+                <span class="semester-icon">💻</span>
+                <h2>SEMESTER 2</h2>
+            </div>
+            <ul class="subject-list">
+                <li>OOPS Concept Using JAVA</li>
+                <li>Operating System</li>
+                <li>Computer Network</li>
+                <li>Mathematics II</li>
+            </ul>
+        </div>
+
+        <!-- Semester 3 -->
+        <div class="semester-section">
+            <div class="semester-header">
+                <span class="semester-icon">🚀</span>
+                <h2>SEMESTER 3</h2>
+            </div>
+            <ul class="subject-list">
+                <li>Design and Analysis of Algorithm</li>
+                <li>Data Warehousing and Data Mining</li>
+                <li>Python Programming</li>
+                <li>Artificial Intelligence</li>
+            </ul>
+            <div class="elective-section">
+                <b>Elective Subjects:</b>
+                <ol class="elective-list" type="I">
+                    <li>Computer Graphics</li>
+                    <li>Soft Computing</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- Semester 4 -->
+        <div class="semester-section">
+            <div class="semester-header">
+                <span class="semester-icon">🎓</span>
+                <h2>SEMESTER 4</h2>
+            </div>
+            <div class="empty-semester">
+                <p>Course details will be updated soon...</p>
+            </div>
+        </div>
+
+        <!-- Lab Details Section -->
+        <div class="lab-section">
+            <h2>🔬 Laboratory Details</h2>
+
+            <div class="lab-semester">
+                <div class="lab-semester-title">SEMESTER 1:</div>
+                <ul class="lab-list">
+                    <li>Data Structure Using C Lab</li>
+                    <li>Database Management System Lab</li>
+                    <li>Communication English Lab</li>
+                </ul>
+            </div>
+
+            <div class="lab-semester">
+                <div class="lab-semester-title">SEMESTER 2:</div>
+                <ul class="lab-list">
+                    <li>OOPS Concept Using JAVA Lab</li>
+                    <li>Operating System Lab</li>
+                    <li>Computer Network Lab</li>
+                </ul>
+            </div>
+
+            <div class="lab-semester">
+                <div class="lab-semester-title">SEMESTER 3:</div>
+                <ul class="lab-list">
+                    <li>Design and Analysis of Algorithm Lab</li>
+                    <li>Python Programming Lab</li>
+                </ul>
+            </div>
+
+            <div class="note-box">
+                <p>NOTE: FORMAL DRESS IS MANDATORY FOR ALL STUDENTS IN LAB SESSIONS.</p>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

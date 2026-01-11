@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admission - NIST MCA Program</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0c4a6e;
+            --secondary-blue: #0284c7;
+            --accent-orange: #ea580c;
+            --accent-gold: #f59e0b;
+            --dark-bg: #1e293b;
+            --light-bg: #f1f5f9;
+            --text-dark: #0f172a;
+            --text-light: #475569;
+            --success-green: #059669;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--light-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '🎓';
+            position: absolute;
+            font-size: 15rem;
+            opacity: 0.1;
+            top: -50px;
+            right: -50px;
+            transform: rotate(-15deg);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: fadeInDown 0.8s ease-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Back Button */
+        .back-link {
+            display: inline-block;
+            margin: 20px 0 20px 20px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .back-link:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(234, 88, 12, 0.5);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* Section */
+        .section {
+            background: white;
+            border-radius: 15px;
+            padding: 35px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .section:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #e0f2fe, #bae6fd);
+            padding: 20px 25px;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid var(--secondary-blue);
+        }
+
+        .section-header h2 {
+            color: var(--primary-blue);
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .section-icon {
+            font-size: 2.2rem;
+        }
+
+        /* Entrance Exams */
+        .exam-list {
+            counter-reset: exam-counter;
+            list-style: none;
+            padding: 0;
+        }
+
+        .exam-list li {
+            counter-increment: exam-counter;
+            padding: 20px 25px;
+            margin: 15px 0;
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-dark);
+            border-left: 5px solid var(--accent-gold);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .exam-list li::before {
+            content: counter(exam-counter);
+            position: absolute;
+            left: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--accent-orange);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(234, 88, 12, 0.3);
+        }
+
+        .exam-list li:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.2);
+        }
+
+        /* Documents Section */
+        .intro-text {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f0f9ff;
+            border-radius: 8px;
+            border-left: 4px solid var(--secondary-blue);
+        }
+
+        .document-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .document-list li {
+            padding: 15px 20px;
+            margin: 12px 0;
+            background: var(--light-bg);
+            border-radius: 8px;
+            border-left: 4px solid var(--success-green);
+            transition: all 0.3s ease;
+            font-size: 1.05rem;
+        }
+
+        .document-list li::before {
+            content: '✓';
+            color: var(--success-green);
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-right: 12px;
+        }
+
+        .document-list li:hover {
+            background: #d1fae5;
+            transform: translateX(10px);
+        }
+
+        /* Fee Table */
+        .fee-table-container {
+            overflow-x: auto;
+            margin-top: 20px;
+        }
+
+        .fee-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .fee-table thead {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+        }
+
+        .fee-table th {
+            padding: 20px;
+            text-align: left;
+            font-size: 1.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .fee-table td {
+            padding: 18px 20px;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 1.05rem;
+        }
+
+        .fee-table tbody tr {
+            transition: all 0.3s ease;
+        }
+
+        .fee-table tbody tr:hover {
+            background: #f0f9ff;
+            transform: scale(1.01);
+        }
+
+        .fee-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .fee-amount {
+            color: var(--accent-orange);
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        /* Note Box */
+        .note-box {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            border: 3px solid var(--accent-orange);
+            border-radius: 12px;
+            padding: 20px 25px;
+            margin-top: 25px;
+            box-shadow: 0 4px 12px rgba(234, 88, 12, 0.15);
+        }
+
+        .note-box p {
+            color: #92400e;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .note-box p::before {
+            content: "⚠️";
+            font-size: 1.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Call to Action */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: white;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 8px 25px rgba(12, 74, 110, 0.3);
+        }
+
+        .cta-section h3 {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--accent-orange), var(--accent-gold));
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(234, 88, 12, 0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(234, 88, 12, 0.6);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .section {
+                padding: 25px 20px;
+            }
+
+            .section-header h2 {
+                font-size: 1.5rem;
+            }
+
+            .exam-list li {
+                padding-left: 35px;
+            }
+
+            .fee-table th,
+            .fee-table td {
+                padding: 12px;
+                font-size: 0.95rem;
+            }
+
+            .cta-section {
+                padding: 30px 20px;
+            }
+
+            .cta-section h3 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <h1>🎓 MCA Admission</h1>
+        <p>Join NIST - Shaping Future Innovators</p>
+    </div>
+
+    <!-- Back Button -->
+    <a href="index.html" class="back-link">← Back to Home</a>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Entrance Examinations Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>
+                    <span class="section-icon">📝</span>
+                    Mandatory Entrance Examinations
+                </h2>
+            </div>
+            <ol class="exam-list">
+                <li>OJEE (Odisha Joint Entrance Examinations)</li>
+                <li>NISTEE (NIST Entrance Examination)</li>
+            </ol>
+        </div>
+
+        <!-- Required Documents Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>
+                    <span class="section-icon">📄</span>
+                    Required Documents for Admission
+                </h2>
+            </div>
+            <div class="intro-text">
+                <strong>Students applying for the MCA program at NIST</strong> must submit the following documents:
+            </div>
+            <ul class="document-list">
+                <li>10th (Secondary) Certificate</li>
+                <li>12th (Higher Secondary) Certificate or Provisional Certificate</li>
+                <li>Residential / Domicile Certificate</li>
+                <li>Aadhaar Card</li>
+                <li>Passport-size Photo</li>
+            </ul>
+            <div class="note-box">
+                <p>NOTE: Documents with xerox must be presented at the time of admission for verification.</p>
+            </div>
+        </div>
+
+        <!-- Fee Structure Section -->
+        <div class="section">
+            <div class="section-header">
+                <h2>
+                    <span class="section-icon">💰</span>
+                    MCA Program Fees
+                </h2>
+            </div>
+            <div class="fee-table-container">
+                <table class="fee-table">
+                    <thead>
+                        <tr>
+                            <th>Fee Type</th>
+                            <th>Amount</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Semester Fees (including bus charges)</td>
+                            <td class="fee-amount">₹60,000 / semester</td>
+                        </tr>
+                        <tr>
+                            <td>Hostel Fees</td>
+                            <td class="fee-amount">₹35,000 / year</td>
+                        </tr>
+                        <tr>
+                            <td>Mess / Food Charges</td>
+                            <td class="fee-amount">As per meal</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="note-box">
+                <p>NOTE: Fees are subject to revision by the college authorities. Please verify at the time of admission.</p>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="cta-section">
+            <h3>Ready to Start Your Journey?</h3>
+            <p>Take the first step towards a bright future in Computer Applications</p>
+            <a href="#" class="cta-button">Apply Now →</a>
+        </div>
+
+    </div>
+
+</body>
+</html>
